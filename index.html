@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17253b"><title>7 Wonders – Auslosung &amp; Wertung</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17253b;color:#f4efe4;font:16px system-ui,sans-serif;min-height:100vh}main{max-width:640px;margin:auto;padding:24px 16px 40px}header{margin-bottom:20px;text-align:center}h1{font:700 clamp(29px,7.5vw,41px) Georgia,serif;color:#f7d79a;margin:5px 0}h2{font:700 22px Georgia,serif;margin:0 0 12px;color:#f7d79a}h3{margin:0;font-size:17px}p{color:#c3cddc;line-height:1.5;margin:6px 0}.muted{color:#b4c3d6;font-size:14px}.label{font-weight:600;display:block;margin-bottom:8px;color:#d4deed}.counts,.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.tabs{grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 16px}button{font:700 15px system-ui;border:1px solid #53647b;background:#34465f;color:#f4efe4;border-radius:10px;padding:10px 8px;min-height:44px;cursor:pointer}button:active{transform:scale(.985)}button[aria-pressed=true],.primary{background:#f6cb7e;color:#253044;border-color:#f6cb7e}.tab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}input{width:100%;min-width:0;background:#17253b;border:1px solid #53647b;color:#fff;border-radius:9px;padding:10px;font:18px system-ui;min-height:44px}input::placeholder{color:#8293aa}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.panel{background:#202f46;border:1px solid #40516a;border-radius:16px;padding:15px;margin-bottom:16px}.name-label{display:block;color:#b4c3d6;font-size:14px;margin-bottom:5px}.summary{display:flex;align-items:end;gap:14px;margin-bottom:18px}.summary>div:first-child{flex:1;min-width:0}.total{text-align:right;min-width:89px}.total strong{font:700 34px Georgia,serif;display:block;color:#f7d79a}.total span{font-size:13px;color:#c3cddc}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px}.field{min-width:0}.field label{display:block;margin:0 0 6px;font-weight:600;font-size:14px;min-height:20px}.field small{color:#aab8ca;font-size:12px;display:block;margin-top:4px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}.military{display:flex;gap:4px}.military button{min-width:43px;padding:0 8px}.science{margin:18px 0 0;border-top:1px solid #40516a;padding-top:14px}.science-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}.science-head strong{color:#b4dfbd;white-space:nowrap}.science-modes{display:flex;gap:6px;margin-bottom:10px}.science-modes button{flex:1}.symbols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.symbols label{font-size:13px;display:block;margin-bottom:5px;white-space:nowrap}.wild{display:flex;gap:12px;align-items:center;margin-top:10px}.wild label{flex:1;font-size:14px;color:#d4deed}.wild input{width:75px}.science-note{font-size:13px;color:#b4c3d6;margin-top:8px}.nav{display:flex;gap:8px;margin-top:16px}.nav button{flex:1}.nav button:disabled{opacity:.45;cursor:default}.ranking{list-style:none;padding:0;margin:0}.ranking li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #40516a}.ranking li:first-child{border-top:0}.rank{color:#f7d79a;font-size:19px;font-weight:700;width:27px;text-align:center}.rname{flex:1;min-width:0;overflow-wrap:anywhere}.rname small{display:block;color:#b4c3d6;font-size:12px}.points{font-weight:800;font-size:21px;color:#f7d79a}.actions{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:16px}.actions button{flex:1}.source{font-size:12px;text-align:center;color:#aab8ca;margin-top:14px}.source a{color:#c3cddc} [hidden]{display:none!important}
+
+.mainnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}.mainnav button{font-size:16px}.draw-controls{display:flex;gap:8px;margin-top:12px}.draw-controls button{flex:1}.draw-list{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}.draw-row{display:flex;align-items:center;gap:10px;border:1px solid #40516a;background:#202f46;border-radius:13px;padding:10px;min-height:77px}.seat{flex:0 0 30px;height:30px;display:grid;place-items:center;background:#34465f;font-weight:700;color:#e5e9f1;border-radius:50%}.draw-info{min-width:0;flex:1}.draw-info input{font-size:16px;padding:7px;min-height:36px;margin-bottom:4px}.draw-wonder{display:block;color:white;font-size:17px;font-weight:700;overflow-wrap:anywhere}.side{flex:0 0 68px;text-align:center;font-size:14px;font-weight:700;padding:8px 4px;border-radius:10px;background:#34465f;color:#c3cddc}.side.day{background:#ffde9a;color:#533400}.side.night{background:#2e385f;color:#dce1ff}.symbol{display:block;font-size:22px;line-height:1.1;margin-bottom:3px}.assigned{color:#f7d79a;font-size:14px;font-weight:600;margin:-5px 0 14px;overflow-wrap:anywhere}.full{width:100%}.global-actions{margin-top:16px}.global-actions button{width:100%}#scoreView{margin-top:12px}#drawView{margin-top:16px}
+</style>
+</head>
+<body><main>
+<header><h1>7 Wonders</h1><p>Auslosung &amp; Punktewertung</p></header>
+<nav class="mainnav" aria-label="Spielphase"><button id="tabDraw" aria-pressed="true">🏛 Auslosung</button><button id="tabScore" aria-pressed="false">🏆 Wertung</button></nav>
+<span class="label" id="countLabel">Spieleranzahl</span>
+<div id="counts" class="counts" role="group" aria-labelledby="countLabel"></div>
+<section id="drawView">
+<div class="draw-controls"><button id="draw" class="primary">Alles auslosen</button></div>
+<ol id="drawPlayers" class="draw-list"></ol>
+<p class="muted">Jedes Weltwunder höchstens einmal. Tag und Nacht werden für jeden Spieler separat ausgelost.</p>
+<button id="goScore" class="primary full" style="margin-top:14px">Zur Punktewertung</button>
+</section>
+<section id="scoreView" hidden>
+<div class="tabs" id="tabs" role="group" aria-label="Spieler auswählen"></div>
+<section class="panel" id="editor" aria-label="Punkte eingeben">
+<div class="summary"><div><label class="name-label" for="name">Name</label><input id="name" type="text" maxlength="40" autocomplete="off"></div><div class="total"><strong id="total" aria-live="polite">0</strong><span>Siegpunkte</span></div></div>
+<div id="assigned" class="assigned" hidden></div>
+<div class="fields">
+<div class="field"><label for="wonder">🏛 Weltwunder</label><input id="wonder" type="number" inputmode="numeric" min="0" max="999" placeholder="0"></div>
+<div class="field"><label for="coins">🪙 Münzen (Wert)</label><input id="coins" type="number" inputmode="numeric" min="0" max="999" placeholder="0"><small id="coinPoints">0 Siegpunkte</small></div>
+<div class="field"><label for="military"><span class="dot" style="background:#ef7278"></span>Militär (Netto)</label><div class="military"><input id="military" type="text" inputmode="numeric" maxlength="5" placeholder="0"><button id="sign" type="button" aria-label="Vorzeichen wechseln">±</button></div><small>Siege minus Niederlagen</small></div>
+<div class="field"><label for="blue"><span class="dot" style="background:#6aaaff"></span>Blaue Karten</label><input id="blue" type="number" inputmode="numeric" min="0" max="999" placeholder="0"></div>
+<div class="field"><label for="yellow"><span class="dot" style="background:#f6cb7e"></span>Gelbe Karten</label><input id="yellow" type="number" inputmode="numeric" min="0" max="999" placeholder="0"></div>
+<div class="field"><label for="purple"><span class="dot" style="background:#bf91eb"></span>Violette Karten</label><input id="purple" type="number" inputmode="numeric" min="0" max="999" placeholder="0"></div>
+</div>
+<div class="science">
+<div class="science-head"><h3><span class="dot" style="background:#78c793"></span>Grüne Karten / Wissenschaft</h3><strong id="sciencePoints">0 SP</strong></div>
+<div class="science-modes" role="group" aria-label="Wissenschaft eingeben"><button id="modeSymbols" aria-pressed="true">Symbole zählen</button><button id="modePoints" aria-pressed="false">Punkte direkt</button></div>
+<div id="symbolsPanel">
+<div class="symbols">
+<div><label for="compass">Zirkel</label><input id="compass" type="number" inputmode="numeric" min="0" max="30" placeholder="0"></div>
+<div><label for="tablet">Tafeln</label><input id="tablet" type="number" inputmode="numeric" min="0" max="30" placeholder="0"></div>
+<div><label for="gear">Zahnräder</label><input id="gear" type="number" inputmode="numeric" min="0" max="30" placeholder="0"></div>
+</div>
+<div class="wild"><label for="wild">Freie Wissenschaftssymbole (Joker)</label><input id="wild" type="number" min="0" max="10" inputmode="numeric" placeholder="0"></div>
+<p class="science-note" id="scienceNote">Quadrate der Symbolzahlen + 7 je vollständigem Set. Joker werden optimal verteilt.</p>
+</div>
+<div id="pointsPanel" hidden><label class="name-label" for="scienceDirect">Wissenschaftspunkte gesamt</label><input id="scienceDirect" type="number" min="0" max="9999" inputmode="numeric" placeholder="0"></div>
+</div>
+<div class="nav"><button id="prev">Vorheriger</button><button id="next" class="primary">Nächster Spieler</button></div>
+</section>
+<section class="panel" id="results"><h2>Rangliste</h2><p class="muted" id="resultStatus">Aktueller Punktestand</p><ol class="ranking" id="ranking"></ol><p class="muted">Bei Punktgleichstand entscheidet das größere Vermögen. Bei gleichem Vermögen teilen sich Spieler die Platzierung.</p></section>
+<div class="actions"><button id="copy">Ergebnis kopieren</button></div>
+</section>
+<div class="global-actions"><button id="reset">Neue Partie</button></div>
+<p class="source"><a href="https://cdn.svc.asmodee.net/production-rprod/storage/downloads/games/7wonders/de/sev-de02-rules-1598889183fjTCW.pdf#page=8" target="_blank" rel="noopener">Wertung nach den Regeln des Grundspiels</a></p>
+</main>
+<script>
+const STORAGE="7wonders-score-v1";
+const fields=["wonder","coins","military","blue","yellow","purple","compass","tablet","gear","wild","scienceDirect"];
+const blank=()=>({name:"",mode:"symbols",...Object.fromEntries(fields.map(k=>[k,""]))});
+const wonders=["Alexandria","Babylon","Ephesos","Gizeh","Halikarnassos","Olympia","Rhodos"];
+let state={count:7,active:0,view:"draw",assignments:[],players:Array.from({length:7},blank)};
+const $=id=>document.getElementById(id);
+function clamp(v,min,max){return Math.max(min,Math.min(max,Math.trunc(Number(v)||0)));}
+function valueOf(p,k){return clamp(p[k],k==="military"?-999:0,k==="wild"?10:["compass","tablet","gear"].includes(k)?30:k==="scienceDirect"?9999:999);}
+function science(p){
+ if(p.mode==="points")return {points:valueOf(p,"scienceDirect")};
+ const a=valueOf(p,"compass"),b=valueOf(p,"tablet"),c=valueOf(p,"gear"),w=valueOf(p,"wild");
+ let best={points:-1,a,b,c,sets:0};
+ for(let i=0;i<=w;i++)for(let j=0;j<=w-i;j++){
+  const x=a+i,y=b+j,z=c+w-i-j,sets=Math.min(x,y,z),points=x*x+y*y+z*z+7*sets;
+  if(points>best.points)best={points,a:x,b:y,c:z,sets};
+ }
+ return best;
+}
+function total(p){return ["wonder","military","blue","yellow","purple"].reduce((sum,k)=>sum+valueOf(p,k),0)+Math.floor(valueOf(p,"coins")/3)+science(p).points;}
+function ranked(players,count){
+ let result=players.slice(0,count).map((p,i)=>({name:p.name.trim()||"Spieler "+(i+1),total:total(p),coins:valueOf(p,"coins"),i})).sort((a,b)=>b.total-a.total||b.coins-a.coins||a.i-b.i);
+ return result.map((r,i)=>({...r,rank:i&&r.total===result[i-1].total&&r.coins===result[i-1].coins?result.slice(0,i).findIndex(x=>x.total===r.total&&x.coins===r.coins)+1:i+1}));
+}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify(state));}catch{}}
+try{
+ const s=JSON.parse(localStorage.getItem(STORAGE)||"null");
+ if(s&&Array.isArray(s.players)){
+  state.count=clamp(s.count,3,7);state.active=clamp(s.active,0,state.count-1);state.view=s.view==="score"?"score":"draw";
+  if(Array.isArray(s.assignments)&&s.assignments.length===state.count&&s.assignments.every(a=>a&&wonders.includes(a.wonder)&&["Tag","Nacht"].includes(a.side))&&new Set(s.assignments.map(a=>a.wonder)).size===state.count)state.assignments=s.assignments;
+  state.players=Array.from({length:7},(_,i)=>{const p=s.players[i]||{},q=blank();q.name=typeof p.name==="string"?p.name.slice(0,40):"";q.mode=p.mode==="points"?"points":"symbols";for(const k of fields)q[k]=p[k]===""||p[k]===undefined?"":String(valueOf(p,k));return q;});
+ }
+}catch{}
+const label=i=>state.players[i].name.trim()||"Spieler "+(i+1);
+const player=()=>state.players[state.active];
+function randomInt(n){
+ const limit=Math.floor(4294967296/n)*n,a=new Uint32Array(1);
+ do{crypto.getRandomValues(a)}while(a[0]>=limit);
+ return a[0]%n;
+}
+function drawAssignments(n){
+ const pool=[...wonders];
+ for(let i=pool.length-1;i>0;i--){const j=randomInt(i+1);[pool[i],pool[j]]=[pool[j],pool[i]];}
+ return pool.slice(0,n).map(wonder=>({wonder,side:randomInt(2)===0?"Tag":"Nacht"}));
+}
+function renderDraw(){
+ $("drawPlayers").replaceChildren();
+ for(let i=0;i<state.count;i++){
+  const a=state.assignments[i],row=document.createElement("li"),seat=document.createElement("span"),info=document.createElement("div"),input=document.createElement("input"),wonder=document.createElement("span"),side=document.createElement("div"),symbol=document.createElement("span"),sideText=document.createElement("span");
+  row.className="draw-row";seat.className="seat";seat.textContent=i+1;info.className="draw-info";
+  input.type="text";input.maxLength=40;input.autocomplete="off";input.placeholder="Spieler "+(i+1);input.value=state.players[i].name;input.setAttribute("aria-label","Name Spieler "+(i+1));
+  input.addEventListener("input",e=>{state.players[i].name=e.target.value;save();});
+  wonder.className="draw-wonder";wonder.textContent=a?a.wonder:"Noch offen";side.className="side"+(a?(a.side==="Tag"?" day":" night"):"");symbol.className="symbol";symbol.textContent=a?(a.side==="Tag"?"☀️":"🌙"):"–";sideText.textContent=a?a.side:"Offen";
+  info.append(input,wonder);side.append(symbol,sideText);row.append(seat,info,side);$("drawPlayers").append(row);
+ }
+ $("draw").textContent=state.assignments.length?"Neu auslosen":"Alles auslosen";
+}
+function renderView(){
+ const scoring=state.view==="score";$("drawView").hidden=scoring;$("scoreView").hidden=!scoring;$("tabDraw").setAttribute("aria-pressed",String(!scoring));$("tabScore").setAttribute("aria-pressed",String(scoring));
+ if(scoring){renderTabs();renderEditor();}else renderDraw();
+}
+function setView(view){state.view=view;save();renderView();window.scrollTo({top:0,behavior:"smooth"});}
+$("tabDraw").addEventListener("click",()=>setView("draw"));
+$("tabScore").addEventListener("click",()=>setView("score"));
+$("goScore").addEventListener("click",()=>setView("score"));
+$("draw").addEventListener("click",()=>{state.assignments=drawAssignments(state.count);save();renderDraw();});
+function renderCounts(){
+ $("counts").replaceChildren();
+ for(let n=3;n<=7;n++){
+  const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",String(n===state.count));b.addEventListener("click",()=>{if(state.count===n)return;state.count=n;state.active=Math.min(state.active,n-1);state.assignments=[];save();renderAll();});$("counts").append(b);
+ }
+}
+function renderTabs(){
+ $("tabs").replaceChildren();
+ for(let i=0;i<state.count;i++){
+  const b=document.createElement("button");b.textContent=label(i);b.className="tab";b.setAttribute("aria-label",label(i));b.setAttribute("aria-pressed",String(i===state.active));b.addEventListener("click",()=>select(i));$("tabs").append(b);
+ }
+}
+function renderEditor(){
+ const p=player();$("name").value=p.name;$("name").placeholder="Spieler "+(state.active+1);
+ for(const k of fields)$(k).value=p[k];
+ const a=state.assignments[state.active];$("assigned").hidden=!a;$("assigned").textContent=a?a.wonder+" · "+(a.side==="Tag"?"☀️ Tag":"🌙 Nacht"):"";
+ renderMode();refreshScores();
+ $("prev").disabled=state.active===0;$("next").textContent=state.active===state.count-1?"Zur Rangliste":"Nächster Spieler";
+}
+function renderMode(){const direct=player().mode==="points";$("modeSymbols").setAttribute("aria-pressed",String(!direct));$("modePoints").setAttribute("aria-pressed",String(direct));$("symbolsPanel").hidden=direct;$("pointsPanel").hidden=!direct;}
+function refreshScores(){
+ const p=player(),s=science(p);$("total").textContent=total(p);$("coinPoints").textContent=Math.floor(valueOf(p,"coins")/3)+" Siegpunkte";$("sciencePoints").textContent=s.points+" SP";
+ $("scienceNote").textContent=p.mode!=="points"&&valueOf(p,"wild")>0?"Optimale Verteilung: "+s.a+" Zirkel, "+s.b+" Tafeln, "+s.c+" Zahnräder.":"Quadrate der Symbolzahlen + 7 je vollständigem Set. Joker werden optimal verteilt.";
+ const r=ranked(state.players,state.count);$("ranking").replaceChildren();
+ r.forEach(x=>{
+  const li=document.createElement("li"),rank=document.createElement("span"),name=document.createElement("div"),small=document.createElement("small"),points=document.createElement("span");
+  rank.className="rank";rank.textContent=x.rank+".";name.className="rname";name.textContent=x.name;small.textContent=x.coins+" Münzen"+(state.assignments[x.i]?" · "+state.assignments[x.i].wonder:"");name.append(small);points.className="points";points.textContent=x.total+" SP";li.append(rank,name,points);$("ranking").append(li);
+ });
+}
+function renderAll(){renderCounts();renderView();}
+function select(i){state.active=i;save();renderTabs();renderEditor();}
+$("name").addEventListener("input",e=>{player().name=e.target.value;save();renderTabs();refreshScores();});
+for(const k of fields){
+ $(k).addEventListener("input",e=>{player()[k]=e.target.value;save();refreshScores();});
+ $(k).addEventListener("blur",()=>{if(player()[k]!==""){player()[k]=String(valueOf(player(),k));$(k).value=player()[k];save();refreshScores();}});
+}
+$("sign").addEventListener("click",()=>{const p=player(),n=valueOf(p,"military");if(n===0){p.military=p.military==="-"?"":"-";$("military").value=p.military;$("military").focus();$("military").setSelectionRange(p.military.length,p.military.length);save();refreshScores();return;}p.military=String(-n);$("military").value=p.military;save();refreshScores();});
+$("modeSymbols").addEventListener("click",()=>{player().mode="symbols";save();renderMode();refreshScores();});
+$("modePoints").addEventListener("click",()=>{player().mode="points";save();renderMode();refreshScores();});
+$("prev").addEventListener("click",()=>{if(state.active>0)select(state.active-1);});
+$("next").addEventListener("click",()=>{if(state.active<state.count-1){select(state.active+1);$("tabs").scrollIntoView({behavior:"smooth",block:"start"});}else $("results").scrollIntoView({behavior:"smooth",block:"start"});});
+$("reset").addEventListener("click",()=>{if(!confirm("Auslosung und Punkte löschen und eine neue Partie starten? Die Namen bleiben erhalten."))return;state.players=state.players.map(p=>({...blank(),name:p.name}));state.active=0;state.assignments=[];state.view="draw";save();renderAll();window.scrollTo({top:0,behavior:"smooth"});});
+$("copy").addEventListener("click",async()=>{const text="7 Wonders – Endwertung\n"+ranked(state.players,state.count).map(x=>x.rank+". "+x.name+": "+x.total+" SP ("+x.coins+" Münzen)").join("\n");try{await navigator.clipboard.writeText(text);$("copy").textContent="Kopiert!";setTimeout(()=>$("copy").textContent="Ergebnis kopieren",1500);}catch{prompt("Ergebnis kopieren:",text);}});
+renderAll();
+</script>
+</body></html>
